@@ -1,3 +1,4 @@
+import {initImageViewer} from './image-viewer.mjs';
 import {initCardsCarousel} from './cards-carousel.mjs';
 import {initLettersCarousel} from './letters-carousel.mjs';
 import {initHomeGuide} from './home-guide.mjs?v=perch2';
@@ -92,6 +93,7 @@ const dialog = $('#mediaDialog');
 let activeGallery = null;
 let galleryIndex = 0;
 let returnFocus = null;
+const imageViewer = initImageViewer({dialog,content:$('#dialogContent'),changeImage});
 function renderGallery() {
  const gallery = galleries[activeGallery];
  const item = gallery.items[galleryIndex];
@@ -116,6 +118,7 @@ $$('[data-gallery]').forEach(button => button.addEventListener('click', () => {
  galleryIndex = Number(button.dataset.index || 0);
  renderGallery();
  openDialog(button);
+ imageViewer.open(button);
 }));
 function changeImage(offset) {
  if(!activeGallery) return;
@@ -145,11 +148,11 @@ $$('[data-media]').forEach(button => button.addEventListener('click', () => {
  $('#dialogContent').replaceChildren(video);
  openDialog(button);
 }));
-$('.dialog-close').addEventListener('click', () => dialog.close());
+$('.dialog-close').addEventListener('click', () => imageViewer.close());
 dialog.addEventListener('click', event => {
  if(event.target !== dialog) return;
  const box = dialog.getBoundingClientRect();
- if(event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+ if(event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) imageViewer.close();
 });
 dialog.addEventListener('close', () => {
  const video = $('#dialogContent video');
