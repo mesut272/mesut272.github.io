@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {studioDestination,studioText} from '../studio-demo/studio-content.mjs';
+test('every life object routes directly to a real interest section',()=>{assert.equal(studioDestination('piano'),'life');assert.equal(studioDestination('letters'),'letters');assert.equal(studioDestination('football'),'football');assert.equal(studioDestination('poker'),'poker');assert.equal(studioDestination('concert'),'music');assert.equal(studioDestination('eason'),'music');assert.equal(studioDestination('work'),null)});
+test('Chinese and English cover the same studio labels',()=>{assert.deepEqual(Object.keys(studioText.en).sort(),Object.keys(studioText.zh).sort());assert.equal(studioText.zh.football,'在球场上');assert.notEqual(studioText.zh.title,studioText.en.title)});
