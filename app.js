@@ -4,7 +4,7 @@ import {initLettersCarousel} from './letters-carousel.mjs';
 import {initHomeGuide} from './home-guide.mjs?v=perch2';
 import {initLanguages} from './i18n.js?v=cardsnote1';
 import {initConcertCarousel} from './concert-carousel.mjs';
-import {initPageDeck} from './page-deck.js?v=studio-live2';
+import {initPageDeck} from './page-deck.js?v=studio-live3';
 import {initAudioExperience} from './audio-ui.js?v=portfolio9';
 import {initDispatch} from './dispatch-ui.js';
 import {initDiamondLab} from './diamond-ui.js';

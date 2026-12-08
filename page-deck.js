@@ -22,7 +22,7 @@ export function initPageDeck(){
  const music=document.createElement('div');music.className='combined-music wrap';music.append($('.concert-card'),$('.eason-card'));
  const piano=$('.piano-section'),poker=$('.poker-feature'),football=$('.football-extras');
  make('home','Home',[home]);make('about','Experience & skills',[about]);make('diamond','Projects / Diamond agent',[combinedDiamond],'work');make('dispatch','Projects / Dispatch playground',[rideBody],'dispatch');
- const studio=document.createElement('iframe');studio.src='studio-demo/?embedded=1&v=poker-position1';studio.title='Life outside work — interactive studio';studio.style.cssText='width:100%;height:650px;border:0;display:block';make('studio','Off the clock / My collection room',[studio],'studio');
+ const studio=document.createElement('iframe');studio.src='studio-demo/?embedded=1&v=studio-spacing2';studio.title='Life outside work — interactive studio';studio.style.cssText='width:100%;height:650px;border:0;display:block';make('studio','Off the clock / My collection room',[studio],'studio');
  make('piano','Off the clock / Piano',[wrap(piano)],'life');make('poker','Off the clock / Poker',[wrap(poker)],'poker');make('collection','Off the clock / Letters & cards',[letters],'letters');make('football','Off the clock / On the pitch',[wrap(football)],'football');
  const musicPage=make('music','Off the clock / Music',[music],'music');musicPage.classList.add('page-concert','page-songs');
  make('contact','Contact',[contact,footer],'contact-page');
